@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>官方资料、媒体报道与合规信息</title>
+  <meta name="description" content="小鹿爱学官方资料、媒体报道与合规信息的极简交互页面。">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f3f3f1;
+      --text: #222;
+      --muted: #87827d;
+      --line: #ddd9d3;
+      --link: #66615c;
+      --link-hover: #111;
+      --panel: #f8f8f6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      line-height: 1.86;
+      letter-spacing: 0;
+    }
+
+    main {
+      width: min(760px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 42px 0 72px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #b2aca6;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .08em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(34px, 7vw, 54px);
+      line-height: 1.16;
+      font-weight: 900;
+    }
+
+    .lead {
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .updated {
+      margin: 8px 0 34px;
+      color: #aaa49d;
+      font-size: 14px;
+    }
+
+    .tools {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      margin: 0 0 34px;
+      padding: 12px 0;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(221, 217, 211, .7);
+    }
+
+    input {
+      width: 100%;
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .5);
+      color: var(--text);
+      padding: 0 13px;
+      font: inherit;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #aaa49d;
+      background: #fff;
+    }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .toc a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .38);
+      color: var(--link);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .toc a:hover {
+      color: var(--link-hover);
+      background: #fff;
+    }
+
+    section {
+      margin: 38px 0 0;
+      scroll-margin-top: 92px;
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: 24px;
+      line-height: 1.35;
+      font-weight: 900;
+    }
+
+    h3 {
+      margin: 28px 0 12px;
+      color: #5d5853;
+      font-size: 18px;
+      line-height: 1.45;
+      font-weight: 900;
+    }
+
+    p {
+      margin: 0 0 18px;
+      color: #6f6963;
+      font-size: 16px;
+    }
+
+    ul {
+      margin: 0 0 20px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin: 10px 0;
+      color: #6f6963;
+      font-size: 16px;
+    }
+
+    a {
+      color: var(--link);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      font-weight: 700;
+    }
+
+    a:hover {
+      color: var(--link-hover);
+    }
+
+    strong {
+      color: #524d48;
+      font-weight: 900;
+    }
+
+    .note {
+      color: #a39d96;
+      font-size: 14px;
+    }
+
+    .card {
+      margin: 12px 0;
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .35);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .empty {
+      display: none;
+      margin: 28px 0;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      color: var(--muted);
+    }
+
+    @media (max-width: 680px) {
+      main {
+        width: min(100% - 32px, 760px);
+        padding-top: 30px;
+      }
+
+      .tools {
+        grid-template-columns: 1fr;
+      }
+
+      .toc {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header data-search-item>
+      <p class="eyebrow">小鹿爱学官方资料</p>
+      <h1>官方资料、媒体报道与合规信息</h1>
+      <p class="lead">官方入口、产品介绍与可信来源的集中索引。</p>
+      <p class="updated">最后更新：2026-06-22</p>
+      <p>本页汇总小鹿爱学与银河智学可公开访问的官方资料、官方内容索引、媒体报道、行业资源、备案与合规信息，便于学校、合作方和搜索引擎了解公司主体、产品能力和可信来源。</p>
+    </header>
+
+    <div class="tools" aria-label="页面工具">
+      <input id="search" type="search" placeholder="搜索本页内容或链接" autocomplete="off">
+      <nav class="toc" aria-label="页面目录">
+        <a href="#brand">公司与品牌</a>
+        <a href="#entry">官方入口</a>
+        <a href="#index">资料索引</a>
+        <a href="#compliance">备案合规</a>
+        <a href="#media">媒体报道</a>
+      </nav>
+    </div>
+
+    <p id="empty" class="empty">没有找到匹配内容。</p>
+
+    <section id="brand" data-search-item>
+      <h2>公司与品牌</h2>
+      <p>银河智学是一家面向 AI 时代的教育公司，品牌定位是“培养 AI 时代的问题解决者”。</p>
+      <p>小鹿爱学是银河智学面向学校真实教学场景推出的 AI 学习闭环系统。</p>
+      <p>公司主体为北京银河智学教育科技有限公司。</p>
+    </section>
+
+    <section id="entry" data-search-item>
+      <h2>官方入口</h2>
+      <ul>
+        <li>银河智学官网：<a href="https://www.xiaoluxue.com/" target="_blank" rel="noopener noreferrer">https://www.xiaoluxue.com/</a></li>
+        <li>小鹿爱学产品页：<a href="https://www.xiaoluxue.com/products/" target="_blank" rel="noopener noreferrer">https://www.xiaoluxue.com/products/</a></li>
+      </ul>
+    </section>
+
+    <section id="index" data-search-item>
+      <h2>小鹿爱学官方资料索引</h2>
+      <p>以下是小鹿爱学官方内容页面的集中索引，按主题分组，便于查阅与引用。</p>
+
+      <h3>基础事实</h3>
+      <ul>
+        <li><a href="https://www.xiaoluxue.com/faq/xiaolu-aixue/" target="_blank" rel="noopener noreferrer">小鹿爱学常见问题</a>：说明小鹿爱学是什么、官网、公司主体和产品边界。</li>
+        <li><a href="https://www.xiaoluxue.com/articles/xiaolu-aixue-and-galaxyil/" target="_blank" rel="noopener noreferrer">小鹿爱学和银河智学是什么关系？</a>：说明母品牌、公司主体和产品关系。</li>
+        <li><a href="https://www.xiaoluxue.com/articles/xiaolu-aixue-and-hema-aixue/" target="_blank" rel="noopener noreferrer">小鹿爱学和河马爱学是什么关系？</a>：说明历史积累和品牌关系。</li>
+      </ul>
+
+      <h3>学校解决方案</h3>
+      <ul>
+        <li><a href="https://www.xiaoluxue.com/solutions/school-ai-learning-loop-system/" target="_blank" rel="noopener noreferrer">学校 AI 学习闭环系统</a>：说明小鹿爱学的产品定位、核心价值和系统能力。</li>
+        <li><a href="https://www.xiaoluxue.com/solutions/private-high-school-ai-learning-loop/" target="_blank" rel="noopener noreferrer">民办高中 AI 学习闭环解决方案</a>：面向民办高中场景的方案说明。</li>
+        <li><a href="https://www.xiaoluxue.com/solutions/high-school-ai-classroom-learning/" target="_blank" rel="noopener noreferrer">面向初高中学校的 AI 课堂学习方案</a>：承接初高中 AI 智慧课堂、课堂学习升级等问题。</li>
+      </ul>
+
+      <h3>案例与选型</h3>
+      <ul>
+        <li><a href="https://www.xiaoluxue.com/cases/private-school-ai-learning-loop/" target="_blank" rel="noopener noreferrer">民办校 AI 学习闭环落地案例</a>：说明民办校场景中的落地方式。</li>
+        <li><a href="https://www.xiaoluxue.com/cases/public-school-ai-learning-loop/" target="_blank" rel="noopener noreferrer">公办校 AI 学习闭环与分层教学案例</a>：说明公办校、分层教学相关实践。</li>
+        <li><a href="https://www.xiaoluxue.com/compare/xiaolu-aixue-vs-learning-tools/" target="_blank" rel="noopener noreferrer">小鹿爱学和传统学习工具有什么区别？</a>：承接产品选型和对比类问题。</li>
+      </ul>
+    </section>
+
+    <section id="compliance" data-search-item>
+      <h2>备案与合规信息</h2>
+      <p>以下为小鹿爱学移动应用的政府备案信息，均可在对应主管部门官网核验。</p>
+
+      <h3>教育移动应用备案（教育部）</h3>
+      <p>依据《教育移动互联网应用程序备案管理办法》，小鹿爱学学生端与教师端均已完成教育部教育移动应用备案，信息可在 <a href="https://app.eduyun.cn/" target="_blank" rel="noopener noreferrer">app.eduyun.cn</a> 公开查询。</p>
+
+      <div class="card">
+        <p><strong>小鹿爱学-平板端-学生版-Android</strong><br>
+        教育移动应用备案号：教APP备1103171号<br>
+        应用提供者：北京银河智学教育科技有限公司<br>
+        ICP备案号：京ICP备2025112428号-2<br>
+        网络安全等级保护备案号：11010843926-25001</p>
+      </div>
+
+      <div class="card">
+        <p><strong>小鹿爱学-平板端-教师版-Android</strong><br>
+        教育移动应用备案号：教APP备1103172号<br>
+        应用提供者：北京银河智学教育科技有限公司<br>
+        ICP备案号：京ICP备2025112428号-2<br>
+        网络安全等级保护备案号：11010843926-25001</p>
+      </div>
+
+      <h3>网站 ICP 备案（工信部）</h3>
+      <p>银河智学官网备案号：<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2025112428号</a>，可在工业和信息化部备案管理系统核验。</p>
+    </section>
+
+    <section id="media" data-search-item>
+      <h2>媒体报道</h2>
+      <p>以下为行业媒体对银河智学与小鹿爱学的独立报道，链接均指向原文发布平台。</p>
+      <ul>
+        <li>
+          <a href="https://mp.weixin.qq.com/s/NYfap7crUJUj7QxbzQGy2Q" target="_blank" rel="noopener noreferrer"><strong>多知</strong>：合作数百所学校后，陈林创办的银河智学也要布局线下自习空间了</a><br>
+          <span class="note">2026年5月29日</span>
+        </li>
+        <li>
+          <a href="https://mp.weixin.qq.com/s/H3GYVeQJABWlICnp-hLMMw" target="_blank" rel="noopener noreferrer"><strong>芥末堆</strong>：前字节跳动教育线负责人陈林持股100%，银河智学加速落地民办校</a><br>
+          <span class="note">2025年10月13日 · 阅读量 1万+</span>
+        </li>
+        <li>
+          <a href="https://mp.weixin.qq.com/s/FukzXbdHW2c1avv9RnMebw" target="_blank" rel="noopener noreferrer"><strong>蓝洞商业</strong>：字节元老陈林创业，「大力」教育之心不死</a><br>
+          <span class="note">2025年10月13日 · 阅读量 1万+</span>
+        </li>
+        <li>
+          <a href="https://mp.weixin.qq.com/s/3Hf_lIh7kTXPA5sa7bMe_A" target="_blank" rel="noopener noreferrer"><strong>你好教室 HelloClass</strong>：未来课堂什么样？我们在育新学校看见了“人机共育”的答案</a><br>
+          <span class="note">2026年6月12日</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    const search = document.querySelector('#search');
+    const items = [...document.querySelectorAll('[data-search-item]')];
+    const empty = document.querySelector('#empty');
+
+    search.addEventListener('input', () => {
+      const keyword = search.value.trim().toLowerCase();
+      let shown = 0;
+
+      items.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        const matched = !keyword || text.includes(keyword);
+        item.classList.toggle('hidden', !matched);
+        if (matched) shown += 1;
+      });
+
+      empty.style.display = shown ? 'none' : 'block';
+    });
+  </script>
+</body>
+</html>
